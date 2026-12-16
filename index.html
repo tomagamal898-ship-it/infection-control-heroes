@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابطال مكافحة العدوى</title>
+<style>
+body{font-family:sans-serif;background:#e8f5f0;margin:0;padding:14px}
+h1{text-align:center;color:#0d7a5f;font-size:24px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0}
+.card h2{color:#0d7a5f;margin:0 0 8px}
+.card p{color:#333;line-height:1.8}
+.btn{display:block;background:#0d7a5f;color:#fff;padding:12px;border-radius:12px;text-align:center;margin-top:10px;border:0;font-size:16px;width:100%;box-sizing:border-box}
+.btn2{background:#ff9800}
+iframe{width:100%;height:220px;border:0;border-radius:12px;background:#000}
+.opt{display:block;width:100%;text-align:right;background:#f1f8f5;border:1px solid #cfe8de;padding:12px;border-radius:10px;margin:8px 0;font-size:16px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>🦸 ابطال مكافحة العدوى</h1>
+<p style="text-align:center">اختار الدرس، اقرأ السياسة كاملة، شاهد الفيديو جوه البرنامج، وبعدين حل الأسئلة</p>
+<div id="home">
+<div class="card"><h2>1 - نظافة اليدين</h2><button class="btn" onclick="openLesson(0)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>2 - ادوات الحماية الشخصية</h2><button class="btn" onclick="openLesson(1)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>3 - الوخز بالابر</h2><button class="btn" onclick="openLesson(2)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>4 - تعقيم الادوات</h2><button class="btn" onclick="openLesson(3)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>5 - تنظيف البيئة</h2><button class="btn" onclick="openLesson(4)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>6 - اداب السعال</h2><button class="btn" onclick="openLesson(5)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>7 - العزل</h2><button class="btn" onclick="openLesson(6)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>8 - التخلص من النفايات</h2><button class="btn" onclick="openLesson(7)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>9 - التعامل مع الدم</h2><button class="btn" onclick="openLesson(8)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>10 - الاحتياطات القياسية</h2><button class="btn" onclick="openLesson(9)">افتح الدرس كامل + الفيديو</button></div>
+</div>
+<div id="lesson" class="hidden"></div>
+<div id="quizbox" class="hidden"></div>
+<script>
+var TITLES=["نظافة اليدين","ادوات الحماية الشخصية","الوخز بالابر","تعقيم الادوات","تنظيف البيئة","اداب السعال","العزل","التخلص من النفايات","التعامل مع الدم","الاحتياطات القياسية"];
+var SEARCHES=["hand hygiene WHO","PPE donning doffing","needle stick injury prevention","sterilization medical instruments","hospital environmental cleaning","cough etiquette","isolation precautions hospital","medical waste segregation","blood spill management hospital","standard precautions infection control"];
+var TEXTS=[
+"اغسل يديك بالماء والصابون 40 ثانية عند الاتساخ الظاهر. افرك بالكحول 20 ثانية لو اليد نظيفة. اللحظات الخمس: قبل لمس المريض، قبل الاجراء النظيف، بعد التعرض لسوائل الجسم، بعد لمس المريض، بعد لمس بيئة المريض. لا تلبس خواتم. جفف يديك بمناديل ورقية.",
+"البس بالترتيب: غسل اليد، الجاون، الماسك، النظارة، الجوانتي. اخلع بالترتيب العكسي. الماسك يغطي الانف والفم. لا تعيد استخدام الجوانتي. لا تلمس وجهك وانت لابس الحماية. غير الجوانتي بين مريض ومريض.",
+"لا تعيد تغطية الابرة ابدا. لا تثني الابرة. ارمها فورا في صندوق الامان. لا تملأ الصندوق اكثر من ثلاثة ار
