@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ابطال مكافحة العدوى</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#eef2f7}header{background:#0a3d62;color:#fff;padding:22px 12px;text-align:center}.wrap{max-width:920px;margin:auto;padding:12px}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 3px 10px rgba(0,0,0,.08)}.card h2{color:#0a3d62;margin-top:0}.card p{line-height:1.8}button{border:0;cursor:pointer;border-radius:10px;padding:12px;font-size:16px;font-weight:bold}.b{background:#0077b6;color:#fff;width:100%}.g{background:#2ecc71;color:#fff;width:100%}.r{background:#e74c3c;color:#fff}.hidden{display:none}.video-box iframe{width:100%;height:260px;border:0;border-radius:10px;background:#000}.opt{display:block;width:100%;text-align:right;background:#f1f5f9;margin:7px 0;padding:12px;border:2px solid #ddd}.opt.correct{background:#2ecc71!important;color:#fff!important}.opt.wrong{background:#e74c3c!important;color:#fff!important}.final{text-align:center;font-size:21px;font-weight:bold;padding:14px;border-radius:12px;background:#d4edda}.score{text-align:center;font-weight:bold;padding:10px;background:#fff3cd;border-radius:10px;margin-top:10px}.progress{height:10px;background:#ddd;border-radius:20px;overflow:hidden}.progress div{height:100%;background:#0077b6;width:0%}</style></head><body><header><h1>🛡️ أبطال مكافحة العدوى</h1><p>مستشفيات جامعة أسوان</p></header><div class="wrap" id="home"></div><div class="wrap hidden" id="lp"><button class="r" onclick="goHome()">⬅ رجوع</button><div class="card"><h2 id="lt"></h2><p id="lx"></p><div class="video-box" id="lv"></div><p style="text-align:center;color:#666">بعد انتهاء الفيديو ستبدأ الأسئلة تلقائياً</p><button class="b" onclick="startQuiz()">تخطي الفيديو وابدأ الأسئلة ⏩</button></div></div><div class="wrap hidden" id="qp"><button class="r" onclick="goHome()">⬅ رجوع</button><div class="card"><div class="progress"><div id="bar"></div></div><h2 id="qt"></h2><div id="ops"></div><div id="fb"></div><button class="b hidden" id="nb" onclick="nextQ()">السؤال اللي بعده ➡</button></div><div id="res"></div></div><script src="https://www.youtube.com/iframe_api"></script><script>
+let L=[["1- غسيل الأيدي","فرك كحولي 20-30 ثانية، غسيل 40-60 ثانية.","8xnUk35MFdU",[
+["متى نستخدم الماء والصابون بدل الكحول؟","عند الكلوستريديوم|قبل لمس مريض|بعد لمس المحيط|عند الجوانتي",0],
+["مدة فرك الأيدي بالكحول؟","20-30 ثانية|5 ثواني|60-90 ثانية|حتى يجف",0],
+["أي لحظة تحمي المريض قبل المعقم؟","قبل الإجراء النظيف/المعقم|بعد لمس المريض|بعد لمس المحيط|بعد سوائل الجسم",0],
+["الجوانتي يغني عن نظافة الأيدي؟","لا أبداً|نعم دائماً|نعم إذا جديد|نعم في العيادات",0],
+["متى نظافة أيدي بعد خلع الجوانتي؟","فوراً بعد الخلع|بعد ساعة|لا داعي|قبل الجوانتي التالي",0],
+["أكثر طريقة تنقل العدوى؟","أيدي الفريق الصحي|الهواء فقط|الطعام فقط|الملابس فقط",0],
+["غسيل الأيدي بالماء والصابون؟","40-60 ثانية|10 ثواني|5 ثواني|120 ثانية",0],
+["أيدي متسخة بالدم؟","غسيل بالماء والصابون|فرك كحولي|مسح بمنشفة|ارتداء جوانتي",0],
+["بعد لمس محيط المريض؟","نظافة أيدي فوراً|لا داعي|بعد ساعة|قبل الأكل فقط",0],
+["عدم تجفيف الأيدي؟","زيادة التلوث وتهيج الجلد|تعقيم أفضل|لا يؤثر|قتل الميكروبات",0],
+["متى نستخدم الفرك الكحولي؟","أيدي غير متسخة ظاهرياً|أيدي متسخة بالدم|بعد الكلوستريديوم|بعد النوروفيروس",0],
+["الكحول لا يقتل؟","جراثيم الكلوستريديوم|معظم البكتيريا|معظم الفيروسات|معظم الفطريات",0]]],
+["2- الواقيات الشخصية - غرفة المريض العادية","جوانتي، جاون، ماسك جراحي، عند الحاجة نظارة.","SooPQ9mxVvU",[
+["في الغرفة العادية نلبس جوانتي متى؟","عند التعامل مع دم أو سوائل أو جرح|لكل مريض حتى بدون لمس|أبداً|عند دخول المستشفى",0],
+["أول خطوة قبل لبس الواقيات؟","نظافة الأيدي|الجوانتي|الماسك|الجاون",0],
+["آخر خطوة في اللبس؟","الجوانتي فوق كم الجاون|الماسك|الجاون|النظارة",0],
+["أول خطوة في الخلع؟","خلع الجوانتي|خلع الماسك|خلع الجاون|خلع النظارة",0],
+["بعد خلع الواقيات؟","نظافة أيدي فوراً|لمس الوجه|الخروج|لبس جديد",0],
+["متى نغير الجوانتي؟","بين مريض وآخر وبعد ملوث لنظيف|كل أسبوع|آخر الشيفت|لا داعي",0],
+["أخطر خطأ عند خلع الماسك؟","لمس السطح الأمامي|الخلع من الأربطة|رميه|نظافة الأيدي",0],
+["تمزق الجوانتي؟","خلعه، أيدي، جوانتي جديد|شريط لاصق|استكمال|غسله",0],
+["الجاون يُخلع من؟","من الداخل دون لمس الخارجي|من الأمام|بشده|من الأسفل",0],
+["إعادة استخدام الجوانتي؟","ممنوع تماماً|بعد تعقيمه|مرتين|إذا لم يتمزق",0],
+["الماسك الجراحي يحمي من؟","الرذاذ الكبير|الهباء الدقيق|كل شيء|لا يحمي",0],
+["لو اتسخ الجاون أثناء العمل؟","تغييره فوراً|استكمال|تغطيته|غسله",0]]],
+["3- الواقيات الشخصية - غرفة العمليات","تعقيم كامل: غطاء رأس، ماسك، جاون معقم، جوانتي معقم.","H-rXxFkmWBY",[
+["في العمليات، الجوانتي يكون؟","معقم|غير معقم|أي جوانتي|لا داعي",0],
+["الجاون في العمليات يكون؟","معقم|عادي|لا يهم|غير نظيف",0],
+["غطاء الرأس في العمليات؟","إجباري|اختياري|ممنوع|للمريض فقط",0],
+["قبل دخول العمليات نعمل؟","غسيل جراحي للأيدي|فرك سريع|لا داعي|مسح فقط",0],
+["الماسك في العمليات يغطي؟","الأنف والفم بالكامل|الفم فقط|الأنف فقط|الذقن",0],
+["لو لمس الجراح شيء غير معقم؟","يعتبر ملوث ويغير الجوانتي|يكمل عادي|يمسحه|لا يهم",0],
+["المنطقة المعقمة تشمل؟","من الصدر حتى الحوض وأمام الجسم|الظهر|أسفل الخصر|الأرض",0],
+["الجوانتي المعقم يُلبس؟","بطريقة معقمة دون لمس الخارجي|بأي طريقة|بعد لبس الماسك فقط|بدون غسيل",0],
+["أثناء العملية، الأيدي تكون؟","فوق الخصر وداخل المجال المعقم|في الجيب|خلف الظهر|متدلية",0],
+["لو انقطع الجوانتي المعقم؟","تغييره فوراً بطريقة معقمة|استكمال|شريط لاصق|غسله",0],
+["النظارة في العمليات عند؟","وجود خطر رذاذ أو دم|دائماً لكل عملية|أبداً|للمريض فقط",0],
+["بعد العملية، الواقيات تُخلع؟","في مكان مخصص ثم نظافة أيدي|في الشارع|في غرفة المريض|في أي مكان",0]]],
+["4- الواقيات الشخصية - غرفة العزل","حسب نوع العزل: تلامس، رذاذ، هواء. كمامة خاصة للهواء.","tB_u8EJt1iE",[
+["عزل التلامس يحتاج؟","جوانتي وجاون|كمامة خاصة فقط|لا شيء|غطاء حذاء فقط",0],
+["عزل الرذاذ يحتاج؟","ماسك جراحي ونظارة|كمامة هواء فقط|لا شيء|جوانتي فقط",0],
+["عزل الهواء يحتاج؟","كمامة تنفسية خاصة|ماسك جراحي فقط|لا شيء|جوانتي فقط",0],
+["الواقيات في العزل تُلبس؟","قبل الدخول|داخل الغرفة|بعد الخروج|في الشارع",0],
+["الواقيات تُخلع؟","قبل الخروج في مكان مخصص|داخل الغرفة|في الشارع|في أي مكان",0],
+["مريض العزل، زيارته؟","بعدد محدود وبواقيات|بدون واقيات|ممنوع تماماً دائماً|بدون تنظيم",0],
+["باب غرفة العزل الهوائي؟","مغلق دائماً|مفتوح|لا يهم|نصف مفتوح",0],
+["لو دخلت غرفة عزل بدون واقيات؟","تعرض نفسك والآخرين للعدوى|لا شيء|حماية أكثر|توفير",0],
+["أدوات مريض العزل؟","مخصصة له ولا تخرج إلا معقمة|مشتركة عادي|تغسل بالماء فقط|لا تهم",0],
+["بعد الخروج من العزل؟","خلع الواقيات ونظافة أيدي فوراً|لمس الوجه|الذهاب لمريض آخر مباشرة|لا داعي",0],
+["ماسك عزل الرذاذ يغطي؟","الأنف والفم|الأنف فقط|الفم فقط|العين فقط",0],
+["غرفة العزل يلزمها؟","تهوية جيدة وعلامة تحذير|باب مفتوح|لا علامات|إضاءة فقط",0]]],
+["5- سياسة الحقن الآمن","سرنجة وإبرة جديدة لكل مريض، ولكل جرعة، ولا يعاد استخدامها.","ks1584eT8Qg",[
+["السرنجة تستخدم؟","لمريض واحد وجرعة واحدة فقط|لكل المرضى|مرتين|حتى تتلف",0],
+["الإبرة تستخدم؟","مرة واحدة فقط|مرتين|لكل المرضى|حتى تنكسر",0],
+["ممنوع تماماً؟","إعادة تغطية الإبرة بيدين|التخلص الفوري|صندوق الحاد|الإبلاغ",0],
+["الإبر المستعملة ترمى في؟","صندوق حاد مقاوم للثقب|سلة عادية|كيس أصفر|حوض",0],
+["الفيال متعدد الجرعات؟","لا يستخدم لأكثر من مريض إلا بتعقيم وسياسة واضحة|للكل عادي|بدون تعقيم|أبداً",0],
+["قبل الحقن نطهر الجلد بـ؟","كحول وننتظر حتى يجف|ماء فقط|لا داعي|بعد الحقن",0],
+["بعد الحقن، الإبرة؟","تخلص فوري في صندوق الحاد|تغطيتها|وضعها على الطاولة|رميها في السلة",0],
+["صندوق الحاد امتلأ 3/4؟","إغلاقه واستبداله|الضغط عليه|تركه مفتوح|تفريغه",0],
+["بعد وخز إبرة؟","غسل والإبلاغ فوراً|عصر الجرح|تجاهل|كحول فقط",0],
+["عصر مكان الوخز؟","ممنوع|مطلوب|يفضل|لا يهم",0],
+["العلاج الوقائي بعد الوخز يبدأ؟","في أسرع وقت|بعد سنة|بعد الأعراض|لا داعي",0],
+["الحقن الآمن يحمي من؟","فيروسات الدم مثل بي وسي|نزلة برد|صداع|لا شيء",0]]],
+["6- آداب العطس والسعال","غطي فمك وأنفك، ولا تكح في إيدك، واغسل إيدك بعدها.","uL6XK1EoLYA",[
+["عند العطس نغطي؟","بمنديل أو بثنية الكوع|باليد مباشرة|لا نغطي|بالهواء",0],
+["لو عطست في إيدك؟","اغسلها فوراً|لا شيء|كمل شغلك|امسحها في ملابسك",0],
+["المنديل بعد العطس؟","يرمى فوراً في سلة مغلقة|يوضع في الجيب|يعاد استخدامه|يوضع على الطاولة",0],
+["بعد العطس أو السعال؟","نظافة أيدي فوراً|لا داعي|بعد ساعة|قبل الأكل فقط",0],
+["المريض اللي بيكح يلبس؟","ماسك|لا شيء|جوانتي|غطاء رأس",0],
+["المسافة الآمنة عند الكلام مع مريض بيكح؟","متر على الأقل|لا مسافة|نصف متر فقط|لا تهم",0],
+["الكحة في غرفة مزدحمة؟","غطي فمك وابعد عن الآخرين|كح بصوت عالي|لا تغطي|كح في وجههم",0],
+["آداب السعال تحمي من؟","عدوى تنفسية تنتقل بالرذاذ|عدوى بولية|كسور|لا شيء",0],
+["لو مفيش منديل؟","نكح في ثنية الكوع|نكح في اليد|نكح في الهواء|نكتم الكحة",0],
+["بعد رمي المنديل؟","نظافة أيدي|لا داعي|نلبس جوانتي|نغسل الوجه فقط",0],
+["الطفل اللي بيكح في المستشفى؟","نعلمه يغطي فمه ويغسل إيديه|نسيبه|نزعق له|لا نهتم",0],
+["السعال بدون تغطية ينشر؟","رذاذ فيه ميكروبات لمسافة|لا ينشر|هواء نظيف|رائحة فقط",0]]]
+];let cur=0,qi=0,sc=0,ans=false,player=null,quizQs=[],curCorrect=0;
+function renderHome(){let h="";L.forEach((l,i)=>{h+=`<div class="card"><h2>${l[0]}</h2><p>${l[1]}</p><button class="b" onclick="openLesson(${i})">▶️ شاهد الفيديو</button></div>`});document.getElementById("home").innerHTML=h}
+function openLesson(i){cur=i;qi=0;sc=0;document.getElementById("home").classList.add("hidden");document.getElementById("qp").classList.add("hidden");document.getElementById("lp").classList.remove("hidden");document.getElementById("lt").innerText=L[i][0];document.getElementById("lx").innerText=L[i][1];document.getElementById("lv").innerHTML=`<div id="ytplayer"></div>`;createPlayer(L[i][2]);window.scrollTo(0,0)}
+function createPlayer(id){if(player&&player.destroy)player.destroy();player=new YT.Player('ytplayer',{height:'260',width:'100%',videoId:id,playerVars:{start:0,end:120,rel:0},events:{'onStateChange':onEnd}})}
+function onEnd(e){if(e.data===YT.PlayerState.ENDED){startQuiz()}}
+function onYouTubeIframeAPIReady(){}
+function goHome(){if(player&&player.stopVideo)player.stopVideo();document.getElementById("home").classList.remove("hidden");document.getElementById("lp").classList.add("hidden");document.getElementById("qp").classList.add("hidden");window.scrollTo(0,0)}
+function startQuiz(){if(player&&player.stopVideo)player.stopVideo();document.getElementById("lp").classList.add("hidden");document.getElementById("qp").classList.remove("hidden");document.getElementById("res").innerHTML="";let all=[...L[cur][3]];all.sort(()=>Math.random()-0.5);quizQs=all.slice(0,10);showQ();window.scrollTo(0,0)}
+function showQ(){ans=false;let q=quizQs[qi];let opts=q[1].split("|").map((t,idx)=>({t:t,isRight:idx===q[2]}));opts.sort(()=>Math.random()-0.5);curCorrect=opts.findIndex(o=>o.isRight);document.getElementById("bar").style.width=(qi/10*100)+"%";document.getElementById("qt").innerText=`السؤال ${qi+1} من 10: ${q[0]}`;document.getElementById("fb").innerHTML="";document.getElementById("nb").classList.add("hidden");let h="";opts.forEach((o,idx)=>{h+=`<button class="opt" onclick="answer(${idx},this)">${o.t}</button>`});document.getElementById("ops").innerHTML=h}
+function answer(idx,btn){if(ans)return;ans=true;let q=quizQs[qi];let bs=document.querySelectorAll(".opt");bs.forEach(b=>b.disabled=true);if(idx===curCorrect){btn.classList.add("correct");sc++;document.getElementById("fb").innerHTML="<p style='color:green;font-weight:bold'>✅ إجابة صحيحة!</p>"}else{btn.classList.add("wrong");bs[curCorrect].classList.add("correct");document.getElementById("fb").innerHTML="<p style='color:red;font-weight:bold'>❌ إجابة خاطئة! الصح هي اللي نورت أخضر</p>"}if(qi<9){document.getElementById("nb").classList.remove("hidden")}else{setTimeout(showResult,600)}}
+function nextQ(){qi++;showQ()}
+function showResult(){document.getElementById("bar").style.width="100%";document.getElementById("qt").innerText="انتهى الاختبار!";document.getElementById("ops").innerHTML="";document.getElementById("fb").innerHTML="";document.getElementById("nb").classList.add("hidden");let m="";if(sc===10)m="🎉 مبروك يا بطل! جبت 10 من 10!";else if(sc>=7)m="👏 قربت يا بطل! جبت "+sc+" من 10، راجع الدرس تاني وهتجيب 10!";else m="🤏🏼 محتاج تزود معلوماتك شوية كمان، ارجع راجع الدرس كويس وحاول تاني!";document.getElementById("res").innerHTML=`<div class="final">${m}</div><div class="score">نتيجتك: ${sc} من 10</div><br><button class="g" onclick="startQuiz()">🔁 أعد الاختبار بأسئلة جديدة</button><br><br><button class="b" onclick="goHome()">🏠 ارجع للسياسات</button>`}
+renderHome();
+</script></body></html>
