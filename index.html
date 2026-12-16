@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ابطال مكافحة العدوى</title>
+<style>
+body{font-family:sans-serif;background:#e8f5f0;margin:0;padding:14px}
+h1{text-align:center;color:#0d7a5f;font-size:24px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0}
+.card h2{color:#0d7a5f;margin:0 0 8px}
+.card p,.card li{color:#333;line-height:1.8}
+.btn{display:block;background:#0d7a5f;color:#fff;padding:12px;border-radius:12px;text-align:center;margin-top:10px;border:0;font-size:16px;width:100%;box-sizing:border-box}
+.btn2{background:#ff9800}
+iframe{width:100%;height:220px;border:0;border-radius:12px;background:#000}
+.opt{display:block;width:100%;text-align:right;background:#f1f8f5;border:1px solid #cfe8de;padding:12px;border-radius:10px;margin:8px 0;font-size:16px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>🦸 ابطال مكافحة العدوى</h1>
+<p style="text-align:center">اختار الدرس، اقرأ السياسة كاملة، شاهد الفيديو جوه البرنامج، وبعدين حل الأسئلة</p>
+
+<div id="home">
+<div class="card"><h2>1 - نظافة اليدين</h2><button class="btn" onclick="openLesson(0)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>2 - ادوات الحماية الشخصية</h2><button class="btn" onclick="openLesson(1)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>3 - الوخز بالابر</h2><button class="btn" onclick="openLesson(2)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>4 - تعقيم الادوات</h2><button class="btn" onclick="openLesson(3)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>5 - تنظيف البيئة</h2><button class="btn" onclick="openLesson(4)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>6 - اداب السعال</h2><button class="btn" onclick="openLesson(5)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>7 - العزل</h2><button class="btn" onclick="openLesson(6)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>8 - التخلص من النفايات</h2><button class="btn" onclick="openLesson(7)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>9 - التعامل مع الدم</h2><button class="btn" onclick="openLesson(8)">افتح الدرس كامل + الفيديو</button></div>
+<div class="card"><h2>10 - الاحتياطات القياسية</h2><button class="btn" onclick="openLesson(9)">افتح الدرس كامل + الفيديو</button></div>
+</div>
+
+<div id="lesson" class="hidden"></div>
+<div id="quizbox" class="hidden"></div>
+
+<script>
+var TITLES=["نظافة اليدين","ادوات الحماية الشخصية","الوخز بالابر","تعقيم الادوات","تنظيف البيئة","اداب السعال","العزل","التخلص من النفايات","التعامل مع الدم","الاحتياطات القياسية"];
+var SEARCHES=["hand hygiene WHO","PPE donning doffing","needle stick injury prevention","sterilization medical instruments","hospital environmental cleaning","cough etiquette","isolation precautions hospital","medical waste segregation","blood spill management hospital","standard precautions infection control"];
+var TEXTS=[
+"اغسل يديك بالماء والصابون 40 ثانية عند الاتساخ الظاهر. افرك بالكحول 20 ثانية لو اليد نظيفة. اللحظات الخمس: قبل لمس المريض، قبل الاجراء النظيف، بعد التعرض لسوائل الجسم، بعد لمس المريض، بعد لمس بيئة المريض. لا تلبس خواتم. جفف يديك بمناديل ورقية.",
+"البس بالترتيب: غسل اليد، الجاون، الماسك، النظارة، الجوانتي. اخلع بالترتيب العكسي. الماسك يغطي الانف والفم. لا تعيد استخدام الجوانتي. لا تلمس وجهك وانت لابس الحماية. غير الجوانتي بين مريض ومريض.",
+"لا تعيد تغطية الابرة ابدا. لا تثني الابرة. ارمها فورا في صندوق الامان. لا تملأ الصندوق اكثر من ثلاثة ارباعه. لو اتشكيت: اغسل مكان الوخز بالماء والصابون، لا تعصره، بلغ مسئول مكافحة العدوى فورا.",
+"خطوات التعقيم: تنظيف، شطف، تجفيف، تعقيم، تخزين معقم. الادوات الحرجة تحتاج تعقيم كامل. شبه الحرجة تحتاج تعقيم عالي المستوى. غير الحرجة تحتاج تنظيف وتطهير. تأكد من مؤشر التعقيم قبل الاستخدام.",
+"نظف الاسطح الاكثر لمسا يوميا: مقابض الابواب، الاسرة، مفاتيح النور. نظف من النظيف للمتسخ. استخدم مطهر مناسب واتركه يجف. غير ادوات التنظيف بين الغرف. نظف فورا اي انسكاب دم او سوائل.",
+"اكح في منديل ورقي او في كوعك، وليس في يدك. ارم المنديل فورا في سلة مقفولة. اغسل يدك بعدها. لو عندك كحة البس ماسك. ابعد متر عن الاخرين لو عندك اعراض تنفسية.",
+"العزل التلامسي: جوانتي وجاون. عزل الرذاذ: ماسك ونظارة. عزل الهواء: غرفة منفصلة. علق علامة العزل على الباب. الزوار يلبسوا حماية قبل الدخول. لا تنقل ادوات المريض المعزول لغرفة تانية.",
+"النفايات الحادة في الصندوق الاصفر. المعدية في الكيس الاحمر. العادية في الكيس الاسود. الادوية في الكيس الاصفر. لا تضغط الكيس بيدك. لا تملأ الكيس اكثر من ثلاثة ارباعه. اغسل يدك بعدها.",
+"اعتبر كل دم وسوائل الجسم ملوثة. البس جوانتي وماسك وجاون. لو انسكب دم: غطيه بمناديل، صب كلور، اتركه 10 دقائق، نظفه، عقم المكان، اغسل يدك. لا تنظف الانسكاب بيد عارية.",
+"الاحتياطات القياسية تنطبق على كل المرضى: نظافة اليدين، ادوات الحماية، اداب السعال، التعقيم، النفايات، التعامل الامن مع الابر، تنظيف البيئة. حماية المريض والفريق مسؤوليتك."
+];
+var BANK=[
+["كم ثانية نغسل اليد بالماء والصابون؟",["20","40","10","60"],1],
+["كم ثانية نفرك اليد بالكحول؟",["5","10","20","40"],2],
+["هل نعيد تغطية الابرة؟",["نعم","لا ابدا","احيانا","لو مستعجل"],1],
+["اين نرمي الابر؟",["سلة عادية","صندوق الامان","الكيس الاحمر","الارض"],1],
+["لون كيس النفايات المعدية؟",["اسود","اصفر","احمر","ازرق"],2],
+["لون كيس النفايات العادية؟",["اسود","احمر","اصفر","اخضر"],0],
+["نكح فين؟",["اليد","منديل او الكوع","الهواء","وجه المريض"],1],
+["المريض المعدي يبقى فين؟",["غرفة عادية","غرفة منفصلة","الممر","الاستقبال"],1],
+["الادوات الحرجة تحتاج؟",["تنظيف فقط","تعقيم كامل","مسح فقط","لا شيء"],1],
+["نملأ كيس النفايات لحد؟",["اخره","ثلاثة ارباعه","نصفه","ربعه"],1],
+["الدم نعتبره؟",["نظيف","ملوث","امن","عادي"],1],
+["لو انسكب دم نتركه كم دقيقة بالكلور؟",["1","5","10","30"],2],
+["الماسك بيغطي؟",["الفم فقط","الانف فقط","الانف والفم","الاذن"],2],
+["بعد خلع الجوانتي نعمل ايه؟",["لا شيء","نغسل اليد","ناكل","ننام"],1],
+["اول خطوة في لبس الحماية؟",["الجوانتي","غسل اليد","الماسك","الجاون"],1],
+["نظف الاسطح الاكثر لمسا كل؟",["شهر","اسبوع","يوم","سنة"],2],
+["لو اتشكيت بابرة نعمل ايه؟",["نسكت","نغسل ونبلغ فورا","نغطيها","نرميها"],1],
+["الاحتياطات القياسية تنطبق على؟",["مريض معين","كل المرضى","الاطفال فقط","الكبار فقط"],1],
+["عزل الرذاذ يحتاج؟",["جوانتي فقط","ماسك ونظارة","لا شيء","جاون فقط"],1],
+["نفايات الادوية في كيس لونه؟",["احمر","اسود","اصفر","اخضر"],2]
+];
+var quiz10=[];var idx=0;var score=0;
+function showHome(){
+document.getElementById("home").classList.remove("hidden");
+document.getElementById("lesson").classList.add("hidden");
+document.getElementById("quizbox").classList.add("hidden");
+window.scrollTo(0,0);
+}
+function openLesson(i){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("quizbox").classList.add("hidden");
+var L=document.getElementById("lesson");
+L.classList.remove("hidden");
+L.innerHTML='<div class="card"><h2>'+(i+1)+' - '+TITLES[i]+'</h2><p>'+TEXTS[i]+'</p><p><b>شاهد الفيديو جوه البرنامج:</b></p><iframe src="https://www.youtube.com/embed?listType=search&list='+SEARCHES[i]+'" allowfullscreen></iframe><button class="btn btn2" onclick="startQuiz()">خلصت الفيديو - ابدأ أسئلة الدرس</button><button class="btn" onclick="showHome()">رجوع للدروس</button></div>';
+window.scrollTo(0,0);
+}
+function startQuiz(){
+document.getElementById("home").classList.add("hidden");
+document.getElementById("lesson").classList.add("hidden");
+var copy=BANK.slice();
+for(var i=copy.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=copy[i];copy[i]=copy[j];copy[j]=t;}
+quiz10=copy.slice(0,10);idx=0;score=0;
+document.getElementById("quizbox").classList.remove("hidden");
+showQ();
+}
+function showQ(){
+var q=quiz10[idx];
+var h='<div class="card"><h2>سؤال '+(idx+1)+' من 10</h2><p><b>'+q[0]+'</b></p>';
+for(var k=0;k<q[1].length;k++){h+='<button class="opt" onclick="answer('+k+')">'+q[1][k]+'</button>';}
+h+='</div>';
+document.getElementById("quizbox").innerHTML=h;
+window.scrollTo(0,0);
+}
+function answer(k){
+if(k===quiz10[idx][2]) score++;
+idx++;
+if(idx<10){showQ();}else{document.getElementById("quizbox").innerHTML='<div class="card"><h2>خلصت!</h2><p><b>درجتك: '+score+' من 10</b></p><p>'+(score>=7?"ممتاز، انت بطل مكافحة عدوى!":"حاول تاني، هتقدر!")+'</p><button class="btn" onclick="startQuiz()">اختبار جديد - أسئلة مختلفة</button><button class="btn" onclick="showHome()">رجوع للدروس</button></div>';}
+}
+</script>
+</body>
+</html>
