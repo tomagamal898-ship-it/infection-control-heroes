@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أبطال مكافحة العدوى</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;background:#eaf4fb}
+header{background:#0a3d62;color:#fff;padding:20px;text-align:center}
+.container{padding:15px;max-width:800px;margin:auto}
+.card{background:#fff;border-radius:15px;padding:16px;margin-bottom:12px;line-height:1.9}
+.card h2{color:#0a3d62;margin:0 0 8px}
+button{background:#0a8a5c;color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-size:16px;margin-top:10px}
+.opt{background:#fff;border:1px solid #ddd;padding:10px;border-radius:10px;margin:5px 0;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>🦸 أبطال مكافحة العدوى</h1><p>مستشفيات جامعة أسوان - 12 سياسة</p></header>
+<div class="container">
+<div class="card"><h2>1- غسيل الأيدي</h2>اغسل يديك قبل وبعد لمس المريض، قبل الإجراء المعقم، بعد التعرض لسوائل الجسم، بعد لمس المريض ومحيطه. الغسيل 40-60 ثانية، والكحول 20-30 ثانية.</div>
+<div class="card"><h2>2- الواقيات الشخصية</h2>البس جوانتي وماسك وجاون ونظارة حسب الإجراء. اخلعها بعد الإجراء واغسل يديك. ترتيب الخلع: جوانتي - جاون - نظارة - ماسك.</div>
+<div class="card"><h2>3- الحقن الآمن</h2>سرنجة واحدة لمريض واحد لمرة واحدة. لا تعيد تغطية الإبرة بيدين. تخلص منها فورا في صندوق الأمان.</div>
+<div class="card"><h2>4- آداب العطس والسعال</h2>غط فمك بمنديل أو بكوعك. تخلص من المنديل فورا واغسل يديك. البس ماسك لو عندك أعراض.</div>
+<div class="card"><h2>5- الأدوات الحادة</h2>لا تعيد تغطية الإبرة. لا تنقل الحاد من يد ليد. لا تملأ صندوق الأمان أكثر من 3/4.</div>
+<div class="card"><h2>6- التعقيم والتطهير</h2>كل آلة تدخل الجسم المعقم لازم تكون معقمة. راجع مؤشر التعقيم وتاريخ الصلاحية.</div>
+<div class="card"><h2>7- تنظيف الأسطح</h2>نظف الأسطح عالية اللمس يوميا وبعد كل مريض: سرير، ترابيزة، مقابض.</div>
+<div class="card"><h2>8- النفايات الطبية</h2>أحمر للمعدية، أصفر للحادة، أسود للعادية. اقفل الكيس عند 3/4.</div>
+<div class="card"><h2>9- الغسيل الملوث</h2>لا تهز المفروشات الملوثة. حطها في كيس مخصص واغسل يديك.</div>
+<div class="card"><h2>10- العزل</h2>تلامس: جوانتي وجاون. رذاذ: ماسك جراحي. هواء: غرفة منفردة وماسك N95.</div>
+<div class="card"><h2>11- القساطر والأجهزة</h2>ركب القسطرة عند الضرورة فقط وشيلها بأسرع وقت. راجع يوميا هل لسه محتاجينها.</div>
+<div class="card"><h2>12- مكان المريض</h2>المريض المعدي في غرفة منفردة لو أمكن. سيب مسافة بين السراير.</div>
+<div class="card"><h2>🎯 اختبر نفسك</h2>
+<p><b>كم ثانية مدة غسيل الأيدي؟</b></p>
+<div class="opt" onclick="this.style.background='#ffd1d1'">20 ثانية</div>
+<div class="opt" onclick="this.style.background='#c8f7d4';document.getElementById('res').innerText='✅ صح برافو!'">40 - 60 ثانية</div>
+<div class="opt" onclick="this.style.background='#ffd1d1'">5 ثواني</div>
+<p id="res"></p>
+</div>
+
+<div class="card"><h2>🎯 السؤال التاني</h2>
+<p><b>السرنجة تستخدم لكام مريض؟</b></p>
+<div class="opt" onclick="this.style.background='#c8f7d4';document.getElementById('res2').innerText='✅ صح!'">مريض واحد فقط</div>
+<div class="opt" onclick="this.style.background='#ffd1d1'">3 مرضى</div>
+<div class="opt" onclick="this.style.background='#ffd1d1'">10 مرضى</div>
+<p id="res2"></p>
+</div>
+
+<div class="card"><h2>🎯 السؤال التالت</h2>
+<p><b>صندوق الأمان نملاه لحد كام؟</b></p>
+<div class="opt" onclick="this.style.background='#ffd1d1'">لحد الآخر</div>
+<div class="opt" onclick="this.style.background='#c8f7d4';document.getElementById('res3').innerText='✅ صح!'">3/4 فقط</div>
+<div class="opt" onclick="this.style.background='#ffd1d1'">نص</div>
+<p id="res3"></p>
+</div>
+
+<button onclick="alert('برافو! انت بطل مكافحة عدوى 🏆')">خلصت التدريب ✅</button>
+</div>
+<p style="text-align:center;color:#666;padding:20px">مستشفيات جامعة أسوان - قسم مكافحة العدوى</p>
+</body>
+</html>
