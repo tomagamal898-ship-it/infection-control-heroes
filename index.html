@@ -1,0 +1,81 @@
+<script>
+let videos=[
+"https://www.youtube-nocookie.com/embed/bV_nJGsPGOw",
+"https://www.youtube-nocookie.com/embed/lg-4DxoHi3A",
+"https://www.youtube-nocookie.com/embed/PIVJfrDlX8M",
+"https://www.youtube-nocookie.com/embed/bV_nJGsPGOw",
+"https://www.youtube-nocookie.com/embed/lg-4DxoHi3A",
+"https://www.youtube-nocookie.com/embed/bV_nJGsPGOw",
+"https://www.youtube-nocookie.com/embed/bV_nJGsPGOw",
+"https://www.youtube-nocookie.com/embed/PIVJfrDlX8M",
+"https://www.youtube-nocookie.com/embed/bV_nJGsPGOw",
+"https://www.youtube-nocookie.com/embed/lg-4DxoHi3A",
+"https://www.youtube-nocookie.com/embed/PIVJfrDlX8M",
+"https://www.youtube-nocookie.com/embed/lg-4DxoHi3A"
+];
+let titles=["1- غسيل الأيدي","2- الواقيات الشخصية","3- الحقن الآمن","4- آداب العطس والسعال","5- الأدوات الحادة","6- التعقيم والتطهير","7- تنظيف الأسطح","8- النفايات الطبية","9- الغسيل الملوث","10- العزل","11- القساطر والأجهزة","12- مكان المريض"];
+
+let score=0, answered=0;
+let easyQ=[
+"بنغسل ايدينا قبل لمس المريض؟|صح|غلط|0",
+"بنغسل ايدينا بعد لمس المريض؟|صح|غلط|0",
+"الكحول بديل للماء والصابون لو اليد نضيفة؟|صح|غلط|0",
+"غسيل الأيدي بيمنع العدوى؟|صح|غلط|0",
+"بنغسل ايدينا بعد خلع الجوانتي؟|صح|غلط|0",
+"لو اليد متوسخة لازم ماء وصابون؟|صح|غلط|0",
+"بنغسل ايدينا قبل الأكل؟|صح|غلط|0",
+"الجوانتي يغني عن غسيل الأيدي؟|غلط|صح|0",
+"بنغسل ايدينا بعد العطس؟|صح|غلط|0",
+"غسيل الأيدي أهم سياسة؟|صح|غلط|0"
+];
+
+function openPolicy(i){
+document.getElementById('list').style.display='none';
+document.getElementById('detail').style.display='block';
+document.getElementById('ptitle').innerText=titles[i];
+document.getElementById('vid').src=videos[i];
+document.getElementById('quizArea').style.display='none';
+document.getElementById('quizArea').innerHTML='';
+score=0; answered=0;
+window.scrollTo(0,0);
+}
+function goBack(){
+document.getElementById('detail').style.display='none';
+document.getElementById('list').style.display='block';
+document.getElementById('vid').src='';
+}
+function showQuiz(){
+let h='<h3>📝 10 أسئلة سهلة - جاوبيهم كلهم</h3><p>النتيجة: <b id="sc">0 / 10</b></p>';
+easyQ.forEach((q,qi)=>{
+let p=q.split('|');
+h+='<div class="card"><b>'+(qi+1)+'- '+p[0]+'</b>';
+h+='<div class="opt" onclick="checkQ(this,0,\''+p[1]+'\')">'+p[1]+'</div>';
+h+='<div class="opt" onclick="checkQ(this,1,\''+p[2]+'\')">'+p[2]+'</div></div>';
+});
+h+='<div id="final" style="font-size:22px;font-weight:bold;text-align:center;padding:15px"></div>';
+let qa=document.getElementById('quizArea');
+qa.innerHTML=h;qa.style.display='block';
+}
+function checkQ(el,idx,txt){
+let parent=el.parentElement;
+if(parent.dataset.done) return;
+parent.dataset.done='1';
+let correct = (txt=='صح' && idx==0) || (txt=='غلط' && idx==1) || (el.innerText=='صح' && parent.querySelectorAll('.opt')[0].innerText=='صح');
+// تبسيط: أول اختيار هو الصح في كل الأسئلة ماعدا سؤال الجوانتي
+let isCorrect = el.innerText.trim()=='صح';
+// تصحيح السؤال 8: الجوانتي لا يغني عن غسيل الأيدي - الصح غلط
+let qnum = Array.from(document.querySelectorAll('#quizArea .card')).indexOf(parent);
+if(qnum==7) isCorrect = (el.innerText.trim()=='غلط');
+if(isCorrect){el.classList.add('correct');score++;}
+else{el.classList.add('wrong');}
+answered++;
+document.getElementById('sc').innerText=score+' / 10';
+if(answered==10){
+let f=document.getElementById('final');
+if(score>=7){f.innerText='برافو يابطل 🏆';f.style.color='#0a8a5c';}
+else{f.innerText='محتاج تزود معلوماتك شوية 🤏🏼';f.style.color='#d35400';}
+}
+}
+</script>
+</body>
+</html>
